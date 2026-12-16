@@ -53,4 +53,9 @@ def main(argv=None):
     return 1 if failed and len(failed) == len(names) else 0
 
 
+def cli():
+    """Console script. `pip install -e .` then `leadscan --help`."""
+    sys.exit(main())
+
+
 if __name__ == "__main__": sys.exit(main())
