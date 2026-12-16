@@ -28,6 +28,23 @@ python3 -m scan --source reddit,hn,remoteboards --hours 24 --new-only
 python3 -m scan --source linkedin --json --no-save
 ```
 
+Install the console script from this directory:
+
+```bash
+pip install -e .
+leadscan --help
+```
+
+`leadscan` calls the same `main` as `python3 -m scan`.
+
+## MCP
+
+`python3 -m scan.mcp_server` speaks MCP over stdio. The tools are `parse_pay`, `score_text`, and `slack_digest`. They do not fetch pages and they do not apply to jobs.
+
+## Slack digest
+
+`scan/slack_digest.py` turns a list of leads into one Slack message: deduped by URL, scam-risk rows dropped, high and mid bands labeled. `post_digest` sends it only when you pass a webhook URL. Retries are limited to 429 and 5xx. A missing URL returns `no webhook` and does not open a socket.
+
 Optional environment variables:
 
 | Variable | Purpose |
